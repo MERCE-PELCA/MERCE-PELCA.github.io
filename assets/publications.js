@@ -105,3 +105,34 @@
   update();
   controls.hidden = false;
 })();
+
+/* Boutons « Data & resources » : link/publications.json (écrit par LinkManagerPELCA) associe une
+   publication à une page de ressources link/<adresse>/. Recherche par identifiant de carte, puis par
+   titre si l'identifiant a changé. Indépendant de la génération de cette page depuis l'Excel. */
+(() => {
+  const grid = document.getElementById('publication-grid');
+  if (!grid || !window.fetch || location.protocol === 'file:') return;
+  const fold = text => (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const ICON = '<svg class="example-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>';
+  fetch('link/publications.json', { cache: 'no-cache' })
+    .then(response => (response.ok ? response.json() : []))
+    .then(links => {
+      if (!Array.isArray(links)) return;
+      const cards = Array.from(grid.querySelectorAll('.publication-card'));
+      links.forEach(link => {
+        if (!link || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(link.slug || '')) return;
+        let card = cards.find(item => item.id === link.publication);
+        if (!card && link.title) card = cards.find(item => fold(item.querySelector('.publication-title').textContent) === fold(link.title));
+        const actions = card && card.querySelector('.publication-actions');
+        if (!actions || actions.querySelector(`a[href="link/${link.slug}/"]`)) return;
+        const button = document.createElement('a');
+        button.className = 'example-action publication-open publication-data';
+        button.href = `link/${link.slug}/`;
+        button.innerHTML = `${ICON}<span>Data &amp; resources</span>`;
+        actions.append(button);
+        const missing = actions.querySelector('.publication-no-link');
+        if (missing) missing.hidden = true;
+      });
+    })
+    .catch(() => {});
+})();

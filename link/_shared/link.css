@@ -1,0 +1,69 @@
+/* PELCA — pages de ressources non listées (link/<adresse>/), générées par LinkManagerPELCA. */
+.link-page .site-shell { max-width: 1120px; }
+.link-page [hidden] { display: none !important; }
+.link-intro { padding-bottom: 32px; animation: launch-arrival .65s ease-out both; }
+.link-eyebrow { text-transform: uppercase; }
+.detail-page h1.link-title { max-width: 900px; font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.18; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.link-authors { margin-top: 18px; color: var(--text); font-size: 1.125rem; line-height: 1.6; overflow-wrap: anywhere; }
+.link-authors sup, .link-affiliations sup { margin-left: 1px; color: var(--accent); font-size: .7em; font-weight: 650; }
+.link-affiliations { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--secondary); font-size: .9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+.link-affiliations sup { margin: 0 4px 0 0; }
+.link-affiliations + .link-venue { margin-top: 14px; }
+.link-venue { margin-top: 6px; color: var(--secondary); font-size: 1rem; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
+.link-doi { margin-top: 18px; }
+.link-doi-link { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 6px 14px 6px 6px; border: 1px solid #d8d9eb; border-radius: 100px; background: var(--card); color: var(--accent); font-size: .9375rem; font-weight: 550; line-height: 1.4; transition: border-color .2s ease, box-shadow .2s ease; }
+.link-doi-tag { padding: 4px 9px; border-radius: 100px; background: linear-gradient(115deg, #ededf8, #f7e7ee); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.link-doi-value { min-width: 0; overflow-wrap: anywhere; }
+.detail-intro > p.link-summary { max-width: 800px; margin-top: 22px; color: var(--secondary); font-size: 1.0625rem; line-height: 1.75; }
+.detail-intro > p.link-summary + p.link-summary { margin-top: 12px; }
+
+.link-section-title { font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.3; letter-spacing: -.03em; }
+.link-section-note { margin-top: 8px; color: var(--secondary); font-size: 1rem; line-height: 1.6; }
+.link-resource-list { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.link-resource { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px 20px; border: 1px solid #e0dce7; border-radius: 20px; background: linear-gradient(150deg, #fff, #faf9fc); box-shadow: 0 4px 18px #7f82bc07; transition: border-color .2s ease, box-shadow .2s ease; }
+.link-resource-badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(130deg, #ededf8, #f7e7ee); color: var(--accent); }
+.link-resource-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.link-resource-label { font-size: 1.125rem; font-weight: 650; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.link-resource-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
+.link-resource-note { overflow-wrap: anywhere; }
+.link-resource-host { padding: 1px 8px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); font-size: .8125rem; font-weight: 550; }
+.link-resource-action { white-space: nowrap; }
+.link-empty { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--secondary); font-size: 1.0625rem; line-height: 1.6; }
+
+.link-citation-box { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.link-citation-text { color: var(--secondary); font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; user-select: all; }
+.link-copy { min-height: 44px; margin-top: 14px; padding: 8px 14px; border: 1px solid #d8d3e4; border-radius: 10px; background: var(--card); color: var(--accent); font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.link-copy-status { display: block; min-height: 1.5em; margin-top: 4px; color: var(--secondary); font-size: .875rem; line-height: 1.5; }
+
+.link-redirect { display: grid; justify-items: center; gap: 18px; padding-block: 72px; text-align: center; }
+.link-redirect-text { max-width: 560px; color: var(--secondary); font-size: 1.125rem; line-height: 1.7; }
+
+@media (hover: hover) and (pointer: fine) {
+  .link-resource:hover { border-color: #beb5cf; box-shadow: 0 8px 24px #7f82bc14; }
+  .link-doi-link:hover { border-color: #aaaed1; box-shadow: 0 4px 14px #7f82bc1a; }
+  .link-copy:hover { border-color: #aaaed1; }
+}
+@media (max-width: 680px) {
+  .link-resource { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 18px; }
+  .link-resource-action { grid-column: 1 / -1; width: 100%; }
+  .link-resource-badge { width: 42px; height: 42px; border-radius: 12px; }
+}
+
+/* Mode nuit */
+:root[data-theme="dark"] .link-doi-link { border-color: var(--line); }
+:root[data-theme="dark"] .link-doi-tag, :root[data-theme="dark"] .link-resource-badge { background: linear-gradient(130deg, #2f3052, #3d2f45); }
+:root[data-theme="dark"] .link-resource { border-color: var(--line); background: linear-gradient(150deg, var(--card), #242433); }
+:root[data-theme="dark"] .link-copy { border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .link-resource:hover { border-color: #5a5a80; }
+}
+@media (prefers-reduced-motion: reduce) { .link-intro { animation: none; } }
+@media (forced-colors: active) {
+  .link-resource, .link-doi-link, .link-citation-box { background: Canvas; color: CanvasText; border-color: CanvasText; }
+}
+@media print {
+  .link-intro { animation: none; }
+  .link-copy { display: none !important; }
+  .link-resource { break-inside: avoid; box-shadow: none; }
+  .link-resource-action::after { content: " " attr(href); font-size: .75rem; white-space: normal; overflow-wrap: anywhere; }
+}
