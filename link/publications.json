@@ -1,5 +1,10 @@
 [
  {
+  "publication": "publication-de6647513302",
+  "title": "An Open-Source Life Cycle Inventory (LCI) Model to Assess the Environmental Impacts of IGBT Power Semiconductor Manufacturing",
+  "slug": "mdpi2026-guillemet-igbt"
+ },
+ {
   "publication": "publication-f9644c9279d3",
   "title": "Optimal sizing based on environmental and economic life-cycle criteria applied to a static DC circuit breaker",
   "slug": "ces2026-lesaulnier-dc-breaker"
